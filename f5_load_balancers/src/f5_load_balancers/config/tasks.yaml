@@ -1,0 +1,129 @@
+network_planning_task:
+  description: >
+    Create a comprehensive network plan for {network_requirement} that includes:
+    - Network topology and architecture requirements
+    - DDoS protection strategy and placement
+    - Next-Generation Firewall (NGFW) configuration and placement
+    - Web Application Firewall (WAF) requirements and deployment
+    - Load balancer configuration and distribution strategy
+    - Router and switch placement and configuration
+    - Network segmentation and security zones
+    - Scalability and high availability considerations
+    - Capacity planning and resource requirements
+    - Implementation timeline and phases
+    Make sure the plan addresses current industry best practices and security standards.
+  expected_output: >
+    A comprehensive and detailed network plan document that includes:
+    - Detailed project overview and objectives (not a summary, but a thorough explanation of goals, scope, and context)
+    - Complete network architecture diagram with detailed annotations (in text/ASCII format or detailed description)
+    - Comprehensive component specifications with technical details for each: DDoS, NGFW, WAF, Load Balancers, Routers, Switches
+    - Detailed security architecture and segmentation strategy with specific implementation guidelines
+    - In-depth high availability and redundancy design with failover procedures
+    - Thorough capacity planning and resource allocation with calculations and justifications
+    - Detailed implementation roadmap with phases, timelines, dependencies, and resource requirements
+    - Comprehensive risk assessment with detailed mitigation strategies and contingency plans
+    - Detailed cost analysis and budget breakdown
+    - Specific vendor recommendations with technical justifications
+    - Detailed compliance and regulatory considerations
+    Formatted as markdown without '```'
+  agent: researcher
+
+network_architecture_task:
+  description: >
+    Design and document a detailed network architecture based on the network plan provided.
+    Create comprehensive technical specifications including:
+    - Detailed network diagrams with all components (DDoS, NGFW, WAF, Load Balancers, Routers, Switches)
+    - IP addressing scheme and subnet design
+    - Routing protocols and configuration
+    - Security policies and rules for each component
+    - Load balancing algorithms and health check configurations
+    - Firewall rules and access control lists
+    - WAF policies and protection rules
+    - DDoS mitigation strategies and thresholds
+    - Network monitoring and logging architecture
+    - Disaster recovery and failover procedures
+    Ensure the design is secure, scalable, and highly available.
+  expected_output: >
+    A comprehensive and detailed network architecture document that includes:
+    - Detailed network topology diagrams with complete annotations, port mappings, and connection details (in text/ASCII format or detailed description)
+    - Complete IP addressing and subnetting plan with CIDR notation, VLAN assignments, and routing tables
+    - Comprehensive component-by-component technical specifications with model numbers, configurations, and performance characteristics
+    - Detailed security configuration details for all security components including specific rules, policies, and access control lists
+    - Complete routing and switching configuration templates with protocol details (OSPF, BGP, etc.) and specific commands
+    - Detailed load balancing and traffic distribution rules with algorithms, health check configurations, and session persistence settings
+    - Comprehensive monitoring and alerting strategy with specific metrics, thresholds, and notification procedures
+    - Detailed disaster recovery and business continuity plan with RTO/RPO targets, failover procedures, and recovery steps
+    - Complete implementation configuration guides with step-by-step procedures, command examples, and validation steps
+    - Detailed network performance baselines and optimization strategies
+    - Comprehensive troubleshooting procedures and diagnostic commands
+    - Detailed integration points and API configurations
+    Formatted as markdown without '```'
+  agent: reporting_analyst
+
+network_management_task:
+  description: >
+    Create a comprehensive network management plan for the deployed network infrastructure.
+    Develop operational procedures including:
+    - Network monitoring and health check procedures
+    - Performance monitoring and optimization strategies
+    - Incident response and troubleshooting procedures
+    - Change management and configuration management processes
+    - Security monitoring and threat detection procedures
+    - Capacity management and scaling procedures
+    - Backup and recovery procedures for network configurations
+    - Maintenance windows and update procedures
+    - SLA monitoring and reporting
+    - Vendor management and support procedures
+    Ensure all procedures are clear, actionable, and aligned with best practices.
+  expected_output: >
+    A comprehensive and detailed network management document that includes:
+    - Detailed network operations playbook with step-by-step procedures for all operational tasks
+    - Comprehensive monitoring and alerting procedures with specific metrics, thresholds, escalation criteria, and notification workflows
+    - Detailed incident response and escalation procedures with specific timelines, contact information, and decision trees
+    - Complete troubleshooting guides for common issues with diagnostic procedures, command references, and resolution steps
+    - Detailed change management process and procedures with approval workflows, testing requirements, and rollback procedures
+    - Comprehensive configuration backup and restore procedures with schedules, retention policies, and validation steps
+    - Detailed performance optimization guidelines with specific tuning parameters, benchmarks, and optimization procedures
+    - Complete security monitoring and threat response procedures with detection rules, investigation steps, and remediation actions
+    - Detailed maintenance and update procedures with schedules, pre-maintenance checks, and post-maintenance validation
+    - Comprehensive SLA definitions and monitoring dashboards with specific KPIs, measurement methods, and reporting procedures
+    - Detailed runbooks for common operational tasks with prerequisites, step-by-step instructions, and verification steps
+    - Complete documentation of operational tools, access procedures, and administrative controls
+    - Detailed capacity planning procedures and scaling guidelines
+    - Comprehensive vendor management procedures and escalation paths
+    Formatted as markdown without '```'
+  agent: network_manager
+
+rolewise_plan_task:
+  description: >
+    Create a comprehensive rolewise plan document that outlines the responsibilities, tasks, and deliverables for each role in the network planning and management process.
+    The document should include:
+    - Role definitions and responsibilities for each team member
+    - Specific tasks and deliverables assigned to each role
+    - Timeline and milestones for each role's contributions
+    - Dependencies and coordination requirements between roles
+    - Success criteria and key performance indicators for each role
+    - Communication and collaboration protocols
+    - Escalation paths and decision-making authority
+    Ensure the plan clearly defines:
+    - Network Planner (Researcher) role: Planning phase responsibilities
+    - Network Architect (Reporting Analyst) role: Design and architecture phase responsibilities
+    - Network Manager role: Operations and management phase responsibilities
+    Make sure the plan addresses how these roles work together throughout the project lifecycle.
+  expected_output: >
+    A comprehensive and detailed rolewise plan document that includes:
+    - Detailed overview of role structure and organizational hierarchy (not a summary, but a thorough explanation of how roles are structured and why)
+    - Comprehensive role definitions and responsibilities with specific duties, authority levels, and accountability measures
+    - Detailed task assignments and deliverables for each role with acceptance criteria, quality standards, and review processes
+    - Complete project timeline with role-specific milestones, dependencies, critical path analysis, and resource allocation
+    - Detailed inter-role dependencies and coordination matrix with specific handoff procedures, communication requirements, and integration points
+    - Comprehensive communication protocols and meeting schedules with agendas, participants, and decision-making processes
+    - Detailed decision-making authority and escalation procedures with approval workflows, authority matrices, and escalation criteria
+    - Complete success metrics and KPIs for each role with measurement methods, targets, and reporting procedures
+    - Comprehensive resource requirements and skill sets needed with specific qualifications, certifications, and experience levels
+    - Detailed risk mitigation strategies for role-related challenges with specific risk scenarios, mitigation actions, and contingency plans
+    - Complete onboarding and training plans for each role
+    - Detailed performance evaluation criteria and review processes
+    - Comprehensive collaboration tools and documentation requirements
+    Formatted as markdown without '```'
+  agent: network_manager
