@@ -1,0 +1,293 @@
+research_task:
+  description: >
+    Conduct a thorough research about {topic}
+    Make sure you find any interesting and relevant information given
+    the current year is {current_year}.
+  expected_output: >
+    A list with 10 bullet points of the most relevant information about {topic}
+  agent: researcher
+
+reporting_task:
+  description: >
+    Review the context you got and expand each topic into a full section for a report.
+    Make sure the report is detailed and contains any and all relevant information.
+  expected_output: >
+    A fully fledged report with the main topics, each with a full section of information.
+    Formatted as markdown without '```'
+  agent: reporting_analyst
+
+f5_health_monitoring_task:
+  description: >
+    Monitor the health and status of F5 Load Balancers at management IPs 10.1.1.0 and 10.1.1.11.
+    Check the operational status of virtual servers, pools, pool members, and health monitors.
+    Verify system resources including CPU, memory, and network utilization.
+    Identify any degraded or down services and document their current state.
+  expected_output: >
+    A comprehensive health status report including:
+    - Overall system health status for both F5 devices
+    - Virtual server status and availability
+    - Pool member health and status
+    - Active health monitor results
+    - System resource utilization (CPU, memory, network)
+    - Any identified issues or warnings
+    Formatted as markdown without '```'
+  agent: load_balancer_operations_engineer
+
+f5_configuration_audit_task:
+  description: >
+    Perform a configuration audit of the F5 Load Balancer infrastructure at management IPs
+    10.1.1.0 and 10.1.1.11. Review and document:
+    - Virtual server configurations and their associated pools
+    - Load balancing methods and persistence settings
+    - SSL/TLS certificate configurations
+    - Network routing and VLAN configurations
+    - Security policies and access controls
+    - High availability and failover configurations
+    Identify any configuration inconsistencies or best practice violations.
+  expected_output: >
+    A detailed configuration audit report including:
+    - Current configuration summary for both devices
+    - Virtual server and pool configurations
+    - Security and SSL/TLS settings
+    - High availability configuration status
+    - Identified configuration issues or recommendations
+    - Compliance with best practices assessment
+    Formatted as markdown without '```'
+  agent: load_balancer_operations_engineer
+
+f5_performance_analysis_task:
+  description: >
+    Analyze the performance metrics of F5 Load Balancers at management IPs 10.1.1.0 and 10.1.1.11.
+    Evaluate:
+    - Traffic throughput and connection rates
+    - Response times and latency metrics
+    - Request distribution across pool members
+    - Error rates and failed connections
+    - Bandwidth utilization
+    - Session persistence effectiveness
+    Provide recommendations for performance optimization if needed.
+  expected_output: >
+    A comprehensive performance analysis report including:
+    - Current performance metrics and statistics
+    - Traffic patterns and distribution analysis
+    - Response time and latency measurements
+    - Error rate analysis
+    - Bandwidth and resource utilization
+    - Performance optimization recommendations
+    Formatted as markdown without '```'
+  agent: load_balancer_operations_engineer
+
+f5_incident_response_task:
+  description: >
+    Investigate and respond to any incidents or issues detected on F5 Load Balancers at
+    management IPs 10.1.1.0 and 10.1.1.11. Analyze:
+    - System logs and error messages
+    - Failed health checks and pool member status
+    - Network connectivity issues
+    - Configuration errors
+    - Performance degradation causes
+    Document the incident, root cause analysis, and recommended remediation steps.
+  expected_output: >
+    An incident response report including:
+    - Incident description and severity assessment
+    - Affected services and components
+    - Root cause analysis
+    - Impact assessment
+    - Remediation steps and recommendations
+    - Preventive measures to avoid recurrence
+    Formatted as markdown without '```'
+  agent: load_balancer_operations_engineer
+
+f5_operational_status_report_task:
+  description: >
+    Generate a comprehensive operational status report for F5 Load Balancer infrastructure
+    at management IPs 10.1.1.0 and 10.1.1.11. Include:
+    - Overall system availability and uptime
+    - Service status summary
+    - Recent configuration changes
+    - Performance trends
+    - Active alerts and warnings
+    - Maintenance recommendations
+    Provide a clear operational dashboard view of the current state.
+  expected_output: >
+    A comprehensive operational status report including:
+    - Executive summary of system health
+    - Availability and uptime statistics
+    - Service status overview
+    - Recent changes and events
+    - Active issues and alerts
+    - Maintenance and optimization recommendations
+    Formatted as markdown without '```'
+  agent: load_balancer_operations_engineer
+
+f5_pre_configuration_check_task:
+  description: >
+    Perform pre-configuration checks before creating a new F5 service. Gather and validate all required inputs:
+    - VIP IP address and ports
+    - Pool member IPs and ports
+    - Health monitor requirements (type, send/receive strings)
+    - SSL certificate details and requirements
+    - SNAT configuration (Auto Map, Pool, or None)
+    - Load balancing method (round-robin, least-connections, etc.)
+    - Persistence requirements
+    - iRules to be applied
+    Verify routing and reachability for the VIP and pool members.
+    Ensure firewall rules are in place for the required ports.
+    Validate that all prerequisites are met before proceeding with configuration.
+  expected_output: >
+    A pre-configuration validation report including:
+    - All gathered input parameters
+    - Routing verification results
+    - Firewall rule verification status
+    - Prerequisites checklist
+    - Any warnings or issues that need to be addressed
+    - Confirmation that all checks passed and configuration can proceed
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
+
+f5_create_nodes_task:
+  description: >
+    Create backend server nodes on the F5 Load Balancer. Navigate to Local Traffic → Nodes → Create.
+    For each pool member IP address provided, create a node entry with:
+    - Node IP address
+    - Descriptive name (defaults to IP if not specified)
+    - Description/notes
+    Ensure all backend server IPs are properly registered as nodes before creating pools.
+  expected_output: >
+    A node creation report including:
+    - List of all nodes created with their IPs and names
+    - Creation status for each node
+    - Any errors or warnings encountered
+    - Confirmation that all required nodes are ready
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
+
+f5_create_pool_task:
+  description: >
+    Create a load balancing pool on the F5 Load Balancer. Navigate to Local Traffic → Pools → Create.
+    Configure the pool with:
+    - Pool name
+    - Pool members (IP:port format)
+    - Load balancing method (round-robin, least-connections, ratio, etc.)
+    - Health monitor assignment
+    Ensure all pool members reference the nodes created in the previous step.
+  expected_output: >
+    A pool creation report including:
+    - Pool name and configuration details
+    - List of all pool members added
+    - Load balancing method configured
+    - Health monitor assigned
+    - Pool creation status and confirmation
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
+
+f5_create_monitor_task:
+  description: >
+    Create a health monitor on the F5 Load Balancer. Navigate to Local Traffic → Monitors → Create.
+    Configure the monitor based on the service requirements:
+    - Monitor name
+    - Monitor type (HTTP, HTTPS, TCP, ICMP)
+    - Send string (for HTTP/HTTPS/TCP monitors)
+    - Receive string (expected response)
+    - Interval and timeout settings
+    Ensure the monitor is properly configured to accurately check backend server health.
+  expected_output: >
+    A monitor creation report including:
+    - Monitor name and type
+    - Send and receive strings configured
+    - Interval and timeout settings
+    - Monitor creation status
+    - Confirmation that monitor is ready for pool assignment
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
+
+f5_configure_ssl_task:
+  description: >
+    Configure SSL/TLS settings on the F5 Load Balancer. This includes:
+    - Import SSL certificates and private keys
+    - Create or modify Client SSL profiles
+    - Create or modify Server SSL profiles (if needed)
+    - Configure SSL/TLS versions and cipher suites
+    Ensure certificates are properly imported and SSL profiles are configured according to security requirements.
+  expected_output: >
+    An SSL configuration report including:
+    - Certificate import status
+    - Client SSL profile name and configuration
+    - Server SSL profile name and configuration (if applicable)
+    - SSL/TLS version and cipher suite settings
+    - Confirmation that SSL profiles are ready for virtual server assignment
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
+
+f5_create_virtual_server_task:
+  description: >
+    Create a virtual server on the F5 Load Balancer. Navigate to Local Traffic → Virtual Servers → Create.
+    Configure the virtual server with complete settings:
+    - Virtual server name
+    - VIP IP address and port
+    - Pool assignment
+    - Client SSL profile (if HTTPS)
+    - Server SSL profile (if needed)
+    - SNAT configuration (Auto Map, Pool, or None)
+    - Persistence profile (if required)
+    - iRules to apply
+    - HTTP profile
+    Ensure all components (pool, SSL profiles, etc.) are properly linked.
+  expected_output: >
+    A virtual server creation report including:
+    - Virtual server name and VIP details
+    - Pool assignment confirmation
+    - SSL profile assignments
+    - SNAT configuration
+    - Persistence and iRules configured
+    - HTTP profile assignment
+    - Virtual server creation status and confirmation
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
+
+f5_post_configuration_validation_task:
+  description: >
+    Perform post-configuration validation and testing after virtual server creation. This includes:
+    - Test VIP using curl or browser (HTTP/HTTPS requests)
+    - Verify pool member health status (all members should be up)
+    - Check F5 logs at /var/log/ltm for any errors or warnings
+    - Validate SSL handshake using openssl s_client (if HTTPS)
+    - Verify traffic is being load balanced correctly
+    - Check response times and service availability
+    Document all test results and validation outcomes.
+  expected_output: >
+    A post-configuration validation report including:
+    - VIP test results (HTTP/HTTPS response codes, response times)
+    - Pool member health status (all members status)
+    - Log analysis results (any errors or warnings found)
+    - SSL handshake validation results (if applicable)
+    - Load balancing verification
+    - Overall service health status
+    - Any issues identified and recommendations
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
+
+f5_documentation_task:
+  description: >
+    Complete documentation and handover tasks after successful service configuration. This includes:
+    - Update CMDB or inventory system with full configuration details:
+      * VIP IP and port
+      * Pool members and configuration
+      * SSL certificate details
+      * Health monitor settings
+      * SNAT and persistence configuration
+      * iRules applied
+    - Attach validation evidence (test results, health check outputs, log excerpts)
+    - Create handover documentation with configuration summary
+    - Close or update the change request with completion status
+    Ensure all configuration details are properly documented for future reference and troubleshooting.
+  expected_output: >
+    A documentation and handover report including:
+    - CMDB update confirmation with all configuration details
+    - Attached validation evidence summary
+    - Handover documentation with complete service configuration
+    - Change request status update
+    - Service configuration summary for reference
+    - Any additional notes or recommendations
+    Formatted as markdown without '```'
+  agent: F5_operation_engineer
