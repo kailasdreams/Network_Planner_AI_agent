@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>F5 Load Balancer Configuration Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css" rel="stylesheet">
+    <style>
+        body {
+            background-color: #f5f5f5;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+        }
+        .navbar {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .navbar-brand {
+            font-weight: 600;
+            color: white !important;
+        }
+        .card {
+            border: none;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .card-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 10px 10px 0 0 !important;
+            font-weight: 600;
+        }
+        .form-label {
+            font-weight: 500;
+            color: #495057;
+        }
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+        }
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #5568d3 0%, #653a8f 100%);
+        }
+        .status-badge {
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        .status-running {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-completed {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-failed {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+        .progress-section {
+            display: none;
+        }
+        .progress-section.active {
+            display: block;
+        }
+        .step-indicator {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 30px;
+        }
+        .step {
+            flex: 1;
+            text-align: center;
+            position: relative;
+        }
+        .step::after {
+            content: '';
+            position: absolute;
+            top: 15px;
+            left: 50%;
+            width: 100%;
+            height: 2px;
+            background: #dee2e6;
+            z-index: -1;
+        }
+        .step:last-child::after {
+            display: none;
+        }
+        .step.active::after {
+            background: #667eea;
+        }
+        .step-number {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: #dee2e6;
+            color: #6c757d;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        .step.active .step-number {
+            background: #667eea;
+            color: white;
+        }
+        .step.completed .step-number {
+            background: #28a745;
+            color: white;
+        }
+        .log-output {
+            background: #1e1e1e;
+            color: #d4d4d4;
+            font-family: 'Courier New', monospace;
+            padding: 15px;
+            border-radius: 5px;
+            max-height: 400px;
+            overflow-y: auto;
+            font-size: 0.9rem;
+        }
+        .log-entry {
+            margin-bottom: 5px;
+        }
+        .log-info {
+            color: #4ec9b0;
+        }
+        .log-success {
+            color: #4ec9b0;
+        }
+        .log-error {
+            color: #f48771;
+        }
+        .log-warning {
+            color: #dcdcaa;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-dark">
+        <div class="container-fluid">
+            <span class="navbar-brand mb-0 h1">
+                <i class="bi bi-router"></i> F5 Load Balancer Configuration
+            </span>
+            <span class="text-white">
+                <i class="bi bi-circle-fill text-success" id="connectionStatus"></i>
+                <span id="connectionText">Connected</span>
+            </span>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        <!-- Step Indicator -->
+        <div class="step-indicator">
+            <div class="step active" id="step1">
+                <div class="step-number">1</div>
+                <div>Pre-Config</div>
+            </div>
+            <div class="step" id="step2">
+                <div class="step-number">2</div>
+                <div>Configuration</div>
+            </div>
+            <div class="step" id="step3">
+                <div class="step-number">3</div>
+                <div>Validation</div>
+            </div>
+            <div class="step" id="step4">
+                <div class="step-number">4</div>
+                <div>Documentation</div>
+            </div>
+        </div>
+
+        <!-- Pre-Configuration Section -->
+        <div class="card" id="preConfigSection">
+            <div class="card-header">
+                <i class="bi bi-clipboard-check"></i> Pre-Configuration Checks
+            </div>
+            <div class="card-body">
+                <form id="configForm">
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">F5 Device IP</label>
+                            <select class="form-select" id="deviceIp" required>
+                                <option value="">Loading devices...</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Service Name</label>
+                            <input type="text" class="form-control" id="serviceName" placeholder="e.g., web-app-service">
+                        </div>
+                    </div>
+
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">VIP IP Address</label>
+                            <input type="text" class="form-control" id="vipIp" placeholder="10.0.1.100" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Port</label>
+                            <input type="number" class="form-control" id="port" placeholder="80" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Protocol</label>
+                            <select class="form-select" id="protocol">
+                                <option value="http">HTTP</option>
+                                <option value="https">HTTPS</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3">Pool Configuration</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <label class="form-label">Pool Name</label>
+                            <input type="text" class="form-control" id="poolName" placeholder="Auto-generated if empty">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label">Load Balancing Method</label>
+                            <select class="form-select" id="loadBalancingMethod">
+                                <option value="round-robin">Round Robin</option>
+                                <option value="least-connections">Least Connections</option>
+                                <option value="ratio">Ratio</option>
+                                <option value="weighted-least-connections">Weighted Least Connections</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Pool Members (IP:Port format, one per line)</label>
+                        <textarea class="form-control" id="poolMembers" rows="4" placeholder="10.0.1.10:80&#10;10.0.1.11:80&#10;10.0.1.12:80" required></textarea>
+                        <small class="form-text text-muted">Enter pool member IPs and ports, one per line</small>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3">Health Monitor</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">Monitor Type</label>
+                            <select class="form-select" id="monitorType">
+                                <option value="http">HTTP</option>
+                                <option value="https">HTTPS</option>
+                                <option value="tcp">TCP</option>
+                                <option value="icmp">ICMP</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Monitor Name</label>
+                            <input type="text" class="form-control" id="monitorName" placeholder="Auto-generated if empty">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Interval (seconds)</label>
+                            <input type="number" class="form-control" id="monitorInterval" value="5">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Send String</label>
+                        <input type="text" class="form-control" id="sendString" value="GET / HTTP/1.1\r\nHost: example.com\r\n\r\n">
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">Receive String (optional)</label>
+                        <input type="text" class="form-control" id="receiveString" placeholder="Expected response string">
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3">SSL Configuration</h5>
+                    <div class="mb-3">
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="sslEnabled">
+                            <label class="form-check-label" for="sslEnabled">
+                                Enable SSL/TLS
+                            </label>
+                        </div>
+                    </div>
+
+                    <div id="sslConfig" style="display: none;">
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Certificate Name</label>
+                                <input type="text" class="form-control" id="certificateName" placeholder="certificate name">
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Client SSL Profile</label>
+                                <input type="text" class="form-control" id="clientSslProfile" placeholder="clientssl profile name">
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Server SSL Profile (optional)</label>
+                            <input type="text" class="form-control" id="serverSslProfile" placeholder="serverssl profile name">
+                        </div>
+                    </div>
+
+                    <hr>
+
+                    <h5 class="mb-3">Advanced Settings</h5>
+                    <div class="row mb-3">
+                        <div class="col-md-4">
+                            <label class="form-label">SNAT</label>
+                            <select class="form-select" id="snat">
+                                <option value="auto">Auto Map</option>
+                                <option value="none">None</option>
+                                <option value="pool">SNAT Pool</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Persistence Profile (optional)</label>
+                            <input type="text" class="form-control" id="persistence" placeholder="persistence profile name">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">HTTP Profile</label>
+                            <input type="text" class="form-control" id="httpProfile" value="http">
+                        </div>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">iRules (comma-separated, optional)</label>
+                        <input type="text" class="form-control" id="irules" placeholder="rule1, rule2">
+                    </div>
+
+                    <div class="d-grid">
+                        <button type="submit" class="btn btn-primary btn-lg">
+                            <i class="bi bi-play-circle"></i> Start Configuration
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Configuration Progress Section -->
+        <div class="card progress-section" id="progressSection">
+            <div class="card-header">
+                <i class="bi bi-gear"></i> Configuration Progress
+            </div>
+            <div class="card-body">
+                <div id="progressLog" class="log-output"></div>
+            </div>
+        </div>
+
+        <!-- Post-Configuration Validation Section -->
+        <div class="card progress-section" id="validationSection">
+            <div class="card-header">
+                <i class="bi bi-check-circle"></i> Post-Configuration Validation
+            </div>
+            <div class="card-body">
+                <div id="validationResults"></div>
+            </div>
+        </div>
+
+        <!-- Documentation Section -->
+        <div class="card progress-section" id="documentationSection">
+            <div class="card-header">
+                <i class="bi bi-file-text"></i> Documentation & Handover
+            </div>
+            <div class="card-body">
+                <div id="documentationResults"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.socket.io/4.5.4/socket.io.min.js"></script>
+    <script>
+        // Initialize Socket.IO
+        const socket = io();
+        let currentTaskId = null;
+
+        // Connection status
+        socket.on('connect', () => {
+            document.getElementById('connectionStatus').classList.remove('text-danger');
+            document.getElementById('connectionStatus').classList.add('text-success');
+            document.getElementById('connectionText').textContent = 'Connected';
+            loadF5Devices();
+        });
+
+        socket.on('disconnect', () => {
+            document.getElementById('connectionStatus').classList.remove('text-success');
+            document.getElementById('connectionStatus').classList.add('text-danger');
+            document.getElementById('connectionText').textContent = 'Disconnected';
+        });
+
+        // Load F5 devices
+        function loadF5Devices() {
+            fetch('/api/f5-devices')
+                .then(response => response.json())
+                .then(data => {
+                    const select = document.getElementById('deviceIp');
+                    select.innerHTML = '<option value="">Select F5 Device...</option>';
+                    data.devices.forEach(device => {
+                        const option = document.createElement('option');
+                        option.value = device.ip;
+                        option.textContent = `${device.name} (${device.ip})`;
+                        select.appendChild(option);
+                    });
+                })
+                .catch(error => {
+                    console.error('Error loading devices:', error);
+                });
+        }
+
+        // SSL toggle
+        document.getElementById('sslEnabled').addEventListener('change', function() {
+            document.getElementById('sslConfig').style.display = this.checked ? 'block' : 'none';
+        });
+
+        // Form submission
+        document.getElementById('configForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const poolMembers = document.getElementById('poolMembers').value
+                .split('\n')
+                .map(line => line.trim())
+                .filter(line => line.length > 0);
+
+            const irules = document.getElementById('irules').value
+                .split(',')
+                .map(rule => rule.trim())
+                .filter(rule => rule.length > 0);
+
+            const configData = {
+                device_ip: document.getElementById('deviceIp').value,
+                service_name: document.getElementById('serviceName').value,
+                vip_ip: document.getElementById('vipIp').value,
+                port: parseInt(document.getElementById('port').value),
+                protocol: document.getElementById('protocol').value,
+                pool_name: document.getElementById('poolName').value,
+                pool_members: poolMembers,
+                load_balancing_method: document.getElementById('loadBalancingMethod').value,
+                monitor_type: document.getElementById('monitorType').value,
+                monitor_name: document.getElementById('monitorName').value,
+                send_string: document.getElementById('sendString').value,
+                receive_string: document.getElementById('receiveString').value,
+                ssl_enabled: document.getElementById('sslEnabled').checked,
+                certificate_name: document.getElementById('certificateName').value,
+                client_ssl_profile: document.getElementById('clientSslProfile').value,
+                server_ssl_profile: document.getElementById('serverSslProfile').value,
+                snat: document.getElementById('snat').value,
+                persistence: document.getElementById('persistence').value,
+                irules: irules,
+                http_profile: document.getElementById('httpProfile').value
+            };
+
+            fetch('/api/configure-service', {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify(configData)
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.status === 'success') {
+                    currentTaskId = data.task_id;
+                    showProgress();
+                    addLog('info', `Configuration task started: ${data.task_id}`);
+                } else {
+                    alert('Error: ' + data.message);
+                }
+            })
+            .catch(error => {
+                console.error('Error:', error);
+                alert('Error starting configuration: ' + error.message);
+            });
+        });
+
+        // Show progress section
+        function showProgress() {
+            document.getElementById('preConfigSection').style.display = 'none';
+            document.getElementById('progressSection').classList.add('active');
+            updateStep(2);
+        }
+
+        // Update step indicator
+        function updateStep(stepNumber) {
+            for (let i = 1; i <= 4; i++) {
+                const step = document.getElementById(`step${i}`);
+                step.classList.remove('active', 'completed');
+                if (i < stepNumber) {
+                    step.classList.add('completed');
+                } else if (i === stepNumber) {
+                    step.classList.add('active');
+                }
+            }
+        }
+
+        // Add log entry
+        function addLog(type, message) {
+            const logOutput = document.getElementById('progressLog');
+            const entry = document.createElement('div');
+            entry.className = `log-entry log-${type}`;
+            entry.textContent = `[${new Date().toLocaleTimeString()}] ${message}`;
+            logOutput.appendChild(entry);
+            logOutput.scrollTop = logOutput.scrollHeight;
+        }
+
+        // Socket event handlers
+        socket.on('task_progress', (data) => {
+            addLog('info', data.message);
+            if (data.step === 'pre_configuration') {
+                updateStep(1);
+            } else if (data.step === 'configuration') {
+                updateStep(2);
+            } else if (data.step === 'validation') {
+                updateStep(3);
+                document.getElementById('validationSection').classList.add('active');
+            } else if (data.step === 'documentation') {
+                updateStep(4);
+                document.getElementById('documentationSection').classList.add('active');
+            }
+        });
+
+        socket.on('task_complete', (data) => {
+            addLog('success', 'Configuration completed successfully!');
+            updateStep(4);
+            
+            // Show validation results
+            document.getElementById('validationSection').classList.add('active');
+            document.getElementById('validationResults').innerHTML = `
+                <div class="alert alert-success">
+                    <h5><i class="bi bi-check-circle"></i> Configuration Completed</h5>
+                    <p>All configuration tasks have been completed successfully.</p>
+                </div>
+                <pre class="log-output">${data.result}</pre>
+            `;
+
+            // Show documentation
+            document.getElementById('documentationSection').classList.add('active');
+            document.getElementById('documentationResults').innerHTML = `
+                <div class="alert alert-info">
+                    <h5><i class="bi bi-file-text"></i> Documentation Generated</h5>
+                    <p>Configuration has been documented and CMDB updated.</p>
+                </div>
+            `;
+        });
+
+        socket.on('task_error', (data) => {
+            addLog('error', `Error: ${data.error}`);
+            document.getElementById('validationResults').innerHTML = `
+                <div class="alert alert-danger">
+                    <h5><i class="bi bi-exclamation-triangle"></i> Configuration Failed</h5>
+                    <p>${data.error}</p>
+                </div>
+            `;
+        });
+    </script>
+</body>
+</html>
+

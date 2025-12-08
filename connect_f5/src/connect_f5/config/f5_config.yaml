@@ -1,0 +1,26 @@
+# F5 Load Balancer Configuration
+
+f5_management:
+  management_ips:
+    - 10.1.1.0
+    - 10.1.1.11
+  connection_type: management
+  description: >
+    F5 Load Balancer management interface IP addresses for agent connectivity
+  username: admin
+  password: ""  # Set via F5_PASSWORD environment variable
+  simulation_mode: true  # Set to false for real F5 device integration
+
+defaults:
+  load_balancing_method: round-robin
+  monitor_interval: 5
+  monitor_timeout: 16
+  snat: auto
+  http_profile: http
+
+simulation:
+  enabled: true
+  description: >
+    When enabled, F5 operations are simulated without connecting to real devices.
+    Set simulation_mode to false and provide credentials for real device integration.
+
